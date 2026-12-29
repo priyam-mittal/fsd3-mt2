@@ -3,6 +3,7 @@ services:
     name: campus-lost-found-api
     runtime: node
     rootDir: backend
+    plan: free
     buildCommand: npm ci
     startCommand: npm start
     envVars:
