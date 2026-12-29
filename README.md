@@ -41,6 +41,12 @@ npm run dev
 
 The frontend is served by Vite, normally at `http://localhost:5173`. It proxies `/api` requests to `http://localhost:5000`.
 
+## Deploy on Render
+
+The root `render.yaml` defines the Express API and React static site. In Render, create a new Blueprint from this GitHub repository and deploy the two services. Enter the Atlas connection URI as the API service's `MONGO_URI` secret when prompted; do not put it in `render.yaml` or GitHub.
+
+After the API service is created, open its **Connect → Outbound** panel and add the listed CIDR ranges to the MongoDB Atlas project's **Network Access** IP access list. Avoid `0.0.0.0/0`. Once the API can connect to Atlas, redeploy it if needed; the static site gets the API hostname automatically from the Blueprint.
+
 ## API endpoints
 
 - `POST /api/items` - create a report
