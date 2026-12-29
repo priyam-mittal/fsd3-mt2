@@ -9,11 +9,6 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-connectDB().catch((error) => {
-  console.error('Database connection failed:', error.message);
-  process.exit(1);
-});
-
 app.get('/', (req, res) => res.json({ message: 'Campus Lost and Found API' }));
 app.use('/api/items', itemRoutes);
 app.use('/api/dashboard', dashboardRoutes);
@@ -21,4 +16,12 @@ app.use('/api/dashboard', dashboardRoutes);
 app.use((req, res) => res.status(404).json({ message: 'Route not found' }));
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+
+connectDB()
+  .then(() => {
+    app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+  })
+  .catch((error) => {
+    console.error('Database connection failed:', error.message);
+    process.exit(1);
+  });

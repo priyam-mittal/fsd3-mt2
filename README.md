@@ -21,7 +21,14 @@ npm install
 npm run dev
 ```
 
-Set `MONGO_URI` in `backend/.env` to a MongoDB database. The database name should be `CampusLostFoundDB`.
+For MongoDB Atlas:
+
+1. Create a free cluster and a database user in Atlas.
+2. In **Network Access**, allow your current IP address.
+3. Copy the Node.js connection string and replace the username, password, and cluster host in `backend/.env`.
+4. Keep `CampusLostFoundDB` as the database name in the URI.
+
+Do not commit `backend/.env`; it is ignored by Git. The API starts only after MongoDB connects successfully.
 
 ## Frontend setup
 
